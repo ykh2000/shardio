@@ -1,0 +1,21 @@
+cat > .gitignore << 'EOF'
+# CMake build directories
+cmake-build-*/
+build/
+out/
+
+# CLion / JetBrains
+.idea/
+
+# Compiled files
+*.o
+*.obj
+*.exe
+*.out
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+EOF
