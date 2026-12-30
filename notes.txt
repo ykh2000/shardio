@@ -1,4 +1,102 @@
+TCP - TRANSMISSION CONTROL PROTOCOL
+MILESTONE 1 :
+- Server: Your ShardIO program running inside Linux Docker.
+- Client: A program on your Mac that wants to communicate with ShardIO.
+They communicate using TCP, which provides a reliable, ordered stream of bytes between connected endpoints.
+Your eventual task is to make ShardIO receive "Hello" and send those bytes back.
+
+QUESTION 1 - TCP
+A client connects to your ShardIO server on port 6379. What is the purpose of the port number, and why does the server need one?
+
+ANS - Imagine your computer as an apartment building
+- IP address = The building's address.
+- Port number = The apartment number.
+- Server = The person inside that apartment.
+- Client = Someone trying to contact that person.
+
+CLIENT WANTS TO CONTACT SERVER.
+REQUEST ==> IP-->PORT NUMBER --> SERVER
+A computer can run many network services at the same IP address.
+The port number helps the operating system deliver incoming connections to the correct service.
+
+FOR EXAMPLE -
+127.0.0.1:6379,
+127.0.0.1 is the loopback IP address
+           AND
+6379 is the port number.
+====================================
+2. SOCKET -ALLOWS A PROGRAM TO COMMUNICATE OVER A NETWORK
+IP ADDRESS - WHERE TO CALL
+PORT - WHICH SERVICE TO REACH
+SOCKET - END POINT USED BY THE PRIOGRAM
+TCP CONNECTION - COMM. CHANNEL BETWEEN 2 END-POINTS
+!! When a client connects to ShardIO, Linux gives our server a connected socket through which it can receive and send bytes.
+====================================
+ShardIO starts
+      ↓
+Creates a TCP socket
+      ↓
+Associates it with port 6379
+      ↓
+Marks it as listening
+      ↓
+Prints "ShardIO listening on port 6379"
+
+
+SOCKET() ---> BIND() ---> LISTEN()
+
+
+------------------------------------------------------------------------------------------------------------------------
+ <<SHARDIO'S SERVER CYCLE USING EPOLL>>
+
+ Create listening socket
+           |
+           v
+ Bind and listen
+           |
+           v
+ Make socket nonblocking
+           |
+           v
+ Create epoll instance
+           |
+           v
+ Register listening socket
+           |
+           v
+       epoll_wait()
+           |
+        Events
+        /    \
+       /      \
+  Listening   Client socket
+  readable    readable
+     |           |
+  accept()     recv()
+     |           |
+  Register    Buffer bytes
+  client      Parse messages
+     |           |
+     +-----+-----+
+           |
+           v
+     Repeat event loop
+
+
+
+
+
+1. ShardIO — Milestone 1: Build Your First TCP Server
+
 STAGE 1 : TCP ECHO SERVER
 CLIENT (TERMINAL) -----> SHARDIO( TCP SERVER)
 CLIENT ---HELLO--> SHARDIO
 CLIENT <--- HELLO -- SHARDIO
+
+UNDERSTAND THESE FUNCIONS -
+socket()==>Creates a network socket	Get a telephone
+bind()==>Assigns an IP address and port	Give it a number
+listen()==>Allows incoming connection requests	Turn on incoming calls
+accept()==>Accepts a client connection	Answer a call
+recv()==>Receives bytes	Listen to the caller
+send()==>Sends bytes	Reply to the caller
